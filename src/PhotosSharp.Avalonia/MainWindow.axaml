@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+        x:Class="PhotosSharp.Avalonia.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding Title}">
+  <Grid RowDefinitions="Auto,*">
+    <Border Background="#121a2b" Padding="16" BorderBrush="#1f2a44" BorderThickness="0,0,0,1">
+      <DockPanel>
+        <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+        <Button Content="Settings" Command="{Binding OpenSettingsCommand}" HorizontalAlignment="Right" />
+      </DockPanel>
+    </Border>
+
+    <ContentControl Grid.Row="1" Content="{Binding Navigation.CurrentViewModel}"/>
+  </Grid>
+</Window>

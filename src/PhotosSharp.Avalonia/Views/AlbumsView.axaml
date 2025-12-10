@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+             x:Class="PhotosSharp.Avalonia.Views.AlbumsView"
+             x:DataType="vm:AlbumsViewModel">
+  <DockPanel Margin="24" LastChildFill="True">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+      <TextBlock Text="{Binding Headline}" FontSize="20" FontWeight="Bold"/>
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+      <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+        <TextBlock Text="Search" VerticalAlignment="Center"/>
+        <TextBox Width="220" Watermark="Album name" Text="{Binding SearchText, Mode=TwoWay}"/>
+      </StackPanel>
+    </StackPanel>
+
+    <Border Margin="0,12,0,12" Background="#1e293b" CornerRadius="12" Padding="12">
+      <TextBlock Text="{Binding Summary}" Opacity="0.85"/>
+    </Border>
+
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding FilteredAlbums}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" ItemSpacing="12"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:AlbumItemViewModel">
+            <Button Command="{Binding OpenCommand}"
+                    CommandParameter="{Binding}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0">
+              <Border Background="{Binding Background}" Width="220" Height="180" CornerRadius="12" Padding="12" Margin="0,0,12,12">
+                <DockPanel>
+                  <StackPanel VerticalAlignment="Bottom">
+                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Count}" FontSize="13" Opacity="0.8"/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

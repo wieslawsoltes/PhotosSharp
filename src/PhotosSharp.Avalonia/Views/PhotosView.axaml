@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+             x:Class="PhotosSharp.Avalonia.Views.PhotosView"
+             x:DataType="vm:PhotosViewModel">
+  <DockPanel Margin="24" LastChildFill="True">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+      <TextBlock Text="{Binding Headline}" FontSize="20" FontWeight="Bold"/>
+      <Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsLoading}" />
+      <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+        <TextBlock Text="Search" VerticalAlignment="Center"/>
+        <TextBox Width="220" Watermark="Photo name" Text="{Binding SearchText, Mode=TwoWay}"/>
+      </StackPanel>
+    </StackPanel>
+
+    <Border Margin="0,12,0,12" Background="#1e293b" CornerRadius="12" Padding="12">
+      <TextBlock Text="{Binding Status}" Opacity="0.85"/>
+    </Border>
+
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding FilteredPhotos}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" ItemSpacing="12"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PhotoItemViewModel">
+            <Button Command="{Binding OpenCommand}" CommandParameter="{Binding}" Padding="0" Background="Transparent" BorderThickness="0">
+              <Border Background="{Binding Background}" Width="180" Height="180" CornerRadius="10" Padding="10" Margin="0,0,12,12">
+                <Grid>
+                  <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Spacing="6">
+                    <Border Background="#0f172a" CornerRadius="6" Padding="6,2">
+                      <TextBlock Text="{Binding Status}" FontSize="11" />
+                    </Border>
+                    <Border Background="#4ade80" CornerRadius="6" Padding="6,2" IsVisible="{Binding IsCached}">
+                      <TextBlock Text="Cached" FontSize="11" />
+                    </Border>
+                    <Border Background="#f97316" CornerRadius="6" Padding="6,2" IsVisible="{Binding IsDownloading}">
+                      <TextBlock Text="Downloading" FontSize="11" />
+                    </Border>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

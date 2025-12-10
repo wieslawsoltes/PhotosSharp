@@ -1,0 +1,51 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+             xmlns:views="using:PhotosSharp.Avalonia.Views"
+             x:Class="PhotosSharp.Avalonia.App"
+             RequestedThemeVariant="Default">
+
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="Window">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0b1021" Offset="0"/>
+                        <GradientStop Color="#111b34" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#f3f5fb"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="10 6"/>
+            <Setter Property="Background" Value="#4d7cff"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+    </Application.Styles>
+
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:SignInViewModel">
+            <views:SignInView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:AlbumsViewModel">
+            <views:AlbumsView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:PhotosViewModel">
+            <views:PhotosView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:DetailViewModel">
+            <views:DetailView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SettingsViewModel">
+            <views:SettingsView />
+        </DataTemplate>
+    </Application.DataTemplates>
+</Application>

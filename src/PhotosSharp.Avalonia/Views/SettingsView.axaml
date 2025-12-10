@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+             xmlns:converters="clr-namespace:Avalonia.Data.Converters;assembly=Avalonia.Base"
+             xmlns:diagnostics="using:PhotosSharp.Avalonia.Diagnostics"
+             x:Class="PhotosSharp.Avalonia.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <DockPanel Margin="24" LastChildFill="True">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+      <TextBlock Text="{Binding Headline}" FontSize="20" FontWeight="Bold"/>
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsBusy, Converter={x:Static converters:BoolConverters.Not}}"/>
+      <Button Content="Clear Cache" Command="{Binding ClearCacheCommand}" IsEnabled="{Binding IsBusy, Converter={x:Static converters:BoolConverters.Not}}"/>
+      <Button Content="Go Offline" Command="{Binding GoOfflineCommand}" />
+      <Button Content="Go Online" Command="{Binding GoOnlineCommand}" />
+      <Button Content="Export Logs" Command="{Binding ExportLogsCommand}" />
+    </StackPanel>
+
+    <StackPanel Spacing="12" Margin="0,12,0,0">
+      <Border Background="#1e293b" CornerRadius="12" Padding="12">
+        <TextBlock Text="{Binding CacheSummary}" />
+      </Border>
+      <Border Background="#1e293b" CornerRadius="12" Padding="12">
+        <TextBlock Text="{Binding SyncSummary}" />
+      </Border>
+      <Border Background="#1e293b" CornerRadius="12" Padding="12">
+        <TextBlock Text="{Binding SessionSummary}" />
+      </Border>
+      <Border Background="#1e293b" CornerRadius="12" Padding="12">
+        <TextBlock Text="{Binding ConnectivitySummary}" />
+      </Border>
+
+      <TextBlock Text="Logs" FontWeight="SemiBold"/>
+      <Border Background="#0f172a" CornerRadius="8" Padding="10" Height="200">
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Logs}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="diagnostics:DiagnosticLogEntry">
+                <StackPanel>
+                  <TextBlock Text="{Binding Timestamp, StringFormat='{}{0:u}'}" FontFamily="Consolas" Opacity="0.7"/>
+                  <TextBlock Text="{Binding Message}" FontFamily="Consolas"/>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Border>
+    </StackPanel>
+  </DockPanel>
+</UserControl>

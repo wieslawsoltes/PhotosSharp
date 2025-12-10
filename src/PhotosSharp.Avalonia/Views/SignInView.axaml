@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:Avalonia.Data.Converters;assembly=Avalonia.Base"
+             xmlns:vm="using:PhotosSharp.Avalonia.ViewModels"
+             x:Class="PhotosSharp.Avalonia.Views.SignInView"
+             x:DataType="vm:SignInViewModel">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" ColumnDefinitions="*">
+    <StackPanel Margin="32" Spacing="12">
+      <TextBlock Text="Welcome" FontSize="24" FontWeight="Bold"/>
+      <TextBlock Text="Sign in to browse your iCloud Photos library." FontSize="14" Opacity="0.8"/>
+
+      <StackPanel Spacing="8">
+        <TextBlock Text="Apple ID" />
+        <TextBox Text="{Binding AppleId, Mode=TwoWay}" Watermark="name@icloud.com"/>
+      </StackPanel>
+
+      <StackPanel Spacing="8">
+        <TextBlock Text="Password" />
+        <TextBox Text="{Binding Password, Mode=TwoWay}" PasswordChar="•"/>
+      </StackPanel>
+
+      <CheckBox Content="Trust this device" IsChecked="{Binding TrustThisDevice}" />
+
+      <Button Content="Sign In"
+              Command="{Binding SignInCommand}"
+              HorizontalAlignment="Left"
+              IsEnabled="{Binding IsBusy, Converter={x:Static converters:BoolConverters.Not}}" />
+
+      <Border Background="#1e293b" Padding="12" CornerRadius="8" IsVisible="{Binding IsTwoFactorRequired}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Enter verification code" FontWeight="SemiBold"/>
+          <TextBox Text="{Binding TwoFactorCode, Mode=TwoWay}" Watermark="123456" />
+          <Button Content="Verify"
+                  Command="{Binding SubmitTwoFactorCommand}"
+                  HorizontalAlignment="Left"
+                  IsEnabled="{Binding IsBusy, Converter={x:Static converters:BoolConverters.Not}}" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="100" Height="6"/>
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>
